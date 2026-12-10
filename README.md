@@ -1,0 +1,26 @@
+# AFTER HOURS NODE 000
+
+A static browser terminal and original fictional archive. No framework, remote API, accounts or backend.
+
+## Run locally
+
+Open `index.html` or run `python -m http.server 8000` from this directory and visit `http://localhost:8000`.
+
+## What is inside
+
+- Bootdisk and eclipse emblem
+- Fictional dossier of a nameless Operator
+- Crimson, Terminal and Amber display palettes; these are colors, not personalities or agents
+- Simulated command terminal (`help`, `status`, `theme terminal`, `manifesto`)
+- Last Call Radio: original Web Audio ambience, started by user interaction
+- Chaos Engine: random creative project briefs
+- Confessional: notes saved in unencrypted browser storage, with export and clear
+- Devil's Booth: original fiction prompts
+- Evidence Room: honest release and roadmap status
+- Blackout: reversible pause screen
+
+This is a browser simulation, not a real shell, security suite or AI system. The source is MIT-licensed. No external scripts or network requests are required by the application.
+
+## Hosting
+
+Enable GitHub Pages from `main`, `/ (root)` and verify that the published site works. The launch publisher can attempt this setup for a new repository.
