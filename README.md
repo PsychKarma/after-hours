@@ -24,3 +24,7 @@ This is a browser simulation, not a real shell, security suite or AI system. The
 ## Hosting
 
 Enable GitHub Pages from `main`, `/ (root)` and verify that the published site works. The launch publisher can attempt this setup for a new repository.
+
+## Underworld / Overload 01
+
+[Enter the interactive Underworld](https://psychkarma.github.io/after-hours/underworld/). Eighteen interconnected sectors, seven masks and themes, original soundtrack, branching fiction, games and local creative modules. The original After Hours and Volume 00 remain accessible.
