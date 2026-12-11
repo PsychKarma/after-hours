@@ -1,9 +1,14 @@
 'use strict';
 // Version identifies the reviewed asset tree. Bump whenever cached content changes.
-const CACHE = 'psychkarma-overload-phase2-2f1d892699c1-r2';
+const CACHE = 'psychkarma-overload-phase2-archive03-r1';
 const URLS = [
   "./",
   "./edition02/",
+  "./edition03/",
+  "./edition03/index.html",
+  "./edition03/archive.css",
+  "./edition03/archive.js",
+  "./edition03/archive.svg",
   "./volume00/",
   "./app.js",
   "./assets/arcade.svg",

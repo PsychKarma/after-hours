@@ -19,3 +19,7 @@ The Phase II release at commit 2ac488405ecc2d35ab37b2986a24a4840d1f7373 passed 1
 A passing smoke test is not proof of complete accessibility, browser compatibility, security, asset provenance or successful installation on a physical device. Review failures privately; rotate verified secrets rather than deleting evidence or publishing their values.
 
 The original media, editions and URLs remain untouched.
+
+## Overload 03 acceptance gate
+
+`tests/edition03.mjs` exercises all six documents, the gated verdict, three endings, museum, inert terminal, user-initiated audio, three vignette pages, SHA-256, seven earned receipts, backup/restore/reset, invalid import rejection and storage isolation at a mobile viewport. The extended route smoke test covers all nine new departments and offline navigation. Check CI evidence before claiming verification.

@@ -32,3 +32,7 @@ Enable GitHub Pages from `main`, `/ (root)` and verify that the published site w
 ## Verification
 
 See [the verification ledger](TESTING.md) and [CI runs](https://github.com/PsychKarma/after-hours/actions) for browser routes, gameplay, local-data safeguards, and public-history scan evidence. A successful CI run does not certify that every browser or assistive technology is supported.
+
+## Underworld / Overload 03
+
+[The Black Archive](https://psychkarma.github.io/after-hours/underworld/edition03/) is a separate original fictional archive with nine departments, a six-record mystery, three story endings, retro-computing exhibits, preserved original music, an illustrated prose vignette, local utilities and seven collectible receipts. Earlier worlds and their local progress remain independent.
