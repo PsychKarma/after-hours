@@ -1,0 +1,21 @@
+# Blackout release verification
+
+This repository deliberately keeps application dependencies at zero. Browser tooling runs only in a temporary CI checkout.
+
+## Existing release evidence
+
+The Phase II release at commit 2ac488405ecc2d35ab37b2986a24a4840d1f7373 passed 104 desktop/mobile route smoke checks, including CSP and horizontal-overflow checks, plus isolated service-worker navigation and cached byte-range media checks. A separate live HTTPS verification compared 16 published responses byte for byte against that release.
+
+- Browser evidence: https://github.com/PsychKarma/after-hours/actions/runs/48824921702
+- Pages deployment: https://github.com/PsychKarma/after-hours/actions/runs/48825250454
+- Live HTTPS evidence: https://github.com/PsychKarma/after-hours/actions/runs/48827779425
+
+## Extended acceptance gates
+
+- tests/browser-smoke.mjs: route rendering and offline cache contract.
+- tests/gameplay.mjs: original terminal, draft deletion, Volume 00 endings and cipher, Overload 01 twelve sigils and four endings, District 02 cross-district case and three arcade games, backup restore, offline tools, and rejection of invalid imports. Uses isolated fresh browser contexts and synthetic data only.
+- tests/privacy-audit.py: read-only scanning of the four public repositories using a checksum-pinned Gitleaks release, reachable commit identities, suspicious historical paths and selected image/audio/video metadata. Reports counts only; does not publish raw findings or rewrite history.
+
+A passing smoke test is not proof of complete accessibility, browser compatibility, security, asset provenance or successful installation on a physical device. Review failures privately; rotate verified secrets rather than deleting evidence or publishing their values.
+
+The original media, editions and URLs remain untouched.

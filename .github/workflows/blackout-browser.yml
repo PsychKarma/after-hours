@@ -29,3 +29,4 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node tests/browser-smoke.mjs
+          node tests/gameplay.mjs
