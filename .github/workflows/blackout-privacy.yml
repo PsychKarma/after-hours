@@ -1,0 +1,37 @@
+name: Blackout public history privacy
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify pinned scanner distribution
+        run: |
+          set -eu
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 \
+            'https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz' \
+            --output "$archive"
+          printf '%s  %s\n' 'a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb' "$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/pk-scanner"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/pk-scanner" gitleaks
+          "$RUNNER_TEMP/pk-scanner/gitleaks" version
+      - name: Ensure media metadata inspection is available
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version > "$RUNNER_TEMP/ffprobe-version.txt"
+      - name: Scan four public repositories without publishing sensitive values
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: python3 tests/privacy-audit.py "$RUNNER_TEMP/pk-scanner/gitleaks"
