@@ -23,3 +23,20 @@ The original media, editions and URLs remain untouched.
 ## Overload 03 acceptance gate
 
 `tests/edition03.mjs` exercises all six documents, the gated verdict, three endings, museum, inert terminal, user-initiated audio, three vignette pages, SHA-256, seven earned receipts, backup/restore/reset, invalid import rejection and storage isolation at a mobile viewport. The extended route smoke test covers all nine new departments and offline navigation. Check CI evidence before claiming verification.
+
+## Overload 03 release evidence (2026-12-11)
+
+Deployed release: `1f699032cd17d80c6e25114c633475c00deb16c0`. The following are recorded results from completed GitHub Actions runs, not guarantees of future behavior.
+
+| Verification | Result | Evidence |
+| --- | --- | --- |
+| Desktop and mobile route smoke checks | 122/122 | [Browser CI](https://github.com/PsychKarma/after-hours/actions/runs/48833621825) |
+| Offline navigation and byte-range media | Passed | [Browser CI](https://github.com/PsychKarma/after-hours/actions/runs/48833621825) |
+| Gameplay, imports, storage isolation, all editions | Passed | [Gameplay CI](https://github.com/PsychKarma/after-hours/actions/runs/48833621825) |
+| Production HTTPS byte comparisons | 21/21 | [Live verification](https://github.com/PsychKarma/after-hours/actions/runs/48834278641) |
+| Pages build and deployment | Passed | [Deployment](https://github.com/PsychKarma/after-hours/actions/runs/48834061221) |
+| Public-history privacy gate | Passed | [Privacy CI](https://github.com/PsychKarma/after-hours/actions/runs/48834063196) |
+| Offline Toolbox 0.2 unit tests | 13/13 | [Toolbox CI](https://github.com/PsychKarma/offline-toolbox/actions/runs/48831536829) |
+| Black Terminal 0.2 unit tests | 11/11 | [Triage CI](https://github.com/PsychKarma/black-terminal/actions/runs/48831523986) |
+
+The verification covers the tested routes, browser and viewports, selected live files and the configured privacy rules. It is not a complete security certification, a guarantee of anonymity, or a physical-device compatibility audit.
