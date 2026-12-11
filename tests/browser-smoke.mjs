@@ -54,7 +54,7 @@ try {
   await page.evaluate(()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('worker ready timeout')),30000))]));
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
   const cacheEntries=await page.evaluate(async()=>{const key=(await caches.keys()).find(k=>k.startsWith('psychkarma-overload-phase2-'));return key?(await(await caches.open(key)).keys()).length:0;});
-  assert.equal(cacheEntries,85);
+  assert.equal(cacheEntries,89);
   await ctx.setOffline(true);
   await page.goto(origin+'/underworld/edition02/#comic');
   assert(await page.locator('.comic-img').isVisible());
@@ -64,7 +64,13 @@ try {
   await page.locator('#read-0').waitFor({state:'visible'});
   await page.locator('#read-0').click();
   assert((await page.locator('#screen').textContent()).includes('1 / 6 records examined'));
-  console.log('PASS offline worker, all edition navigation and byte-range media');
+  await page.goto(origin+'/underworld/edition03/workstation/#files');
+  await page.locator('#file-manifest').click();
+  assert((await page.locator('#file-viewer').textContent()).includes('RECOVERY MANIFEST'));
+  await page.locator('#apps a[href="#bbs"]').click();
+  await page.locator('#read-notice').click();
+  assert((await page.locator('#screen').textContent()).includes('Use the manifest order'));
+  console.log('PASS offline worker, all edition navigation and byte-range media, workstation');
   await ctx.close();
   assert.deepEqual(failures,[]);
 }finally{await browser.close();}

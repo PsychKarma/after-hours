@@ -21,9 +21,11 @@ jobs:
           node --check underworld/sw.js
           node --check underworld/edition03/archive.js
           node --check tests/edition03.mjs
+          node --check underworld/edition03/workstation/desktop.js
+          node --check tests/workstation.mjs
       - name: Install isolated browser test dependency
         run: |
-          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Test routes and offline behavior
         run: |
@@ -33,3 +35,4 @@ jobs:
           node tests/browser-smoke.mjs
           node tests/gameplay.mjs
           node tests/edition03.mjs
+          node tests/workstation.mjs

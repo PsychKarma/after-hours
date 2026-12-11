@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#171b17">
+<title>WORKSTATION 003 / THE BLACK ARCHIVE</title>
+<link rel="icon" href="../archive.svg" type="image/svg+xml">
+<link rel="stylesheet" href="desktop.css">
+<script defer src="desktop.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workstation</a>
+<header class="mast"><div class="mark"><span class="mark-icon" aria-hidden="true">03</span><div><p class="brand">NIGHT SHIFT SYSTEMS</p><p class="micro">PSYCHKARMA / ARCHIVE TERMINAL 003</p></div></div><div class="status"><span class="lamp" aria-hidden="true"></span><span id="offline-status">LOCAL SESSION</span></div><a class="exit" href="../#museum">Return to archive</a></header>
+<div class="desktop">
+<aside class="rail"><p class="rail-title">A:\ &nbsp; DESKTOP</p><nav aria-label="Workstation applications" id="apps">
+<a href="#files"><span class="icon" aria-hidden="true">A:</span><span>File manager<small>ARCHIVE DISK</small></span></a>
+<a href="#bbs"><span class="icon" aria-hidden="true">BBS</span><span>Noticeboard<small>LOCAL MESSAGES</small></span></a>
+<a href="#repair"><span class="icon" aria-hidden="true">▤</span><span>Disk recovery<small>SECTOR PUZZLE</small></span></a>
+<a href="#clock"><span class="icon" aria-hidden="true">◷</span><span>Clock bench<small>CALIBRATION</small></span></a>
+<a href="#terminal"><span class="icon" aria-hidden="true">&gt;_</span><span>Console<small>SIMULATED SHELL</small></span></a>
+<a href="#notes"><span class="icon" aria-hidden="true">¶</span><span>Scratchpad<small>SESSION TEXT</small></span></a>
+</nav><div class="rail-bottom"><p class="micro">CASE 003-B / RECOVERY</p><progress id="progress" max="2" value="0" aria-label="Recovery stages complete"></progress><p id="progress-label">0 / 2 stages</p><button type="button" id="reset" class="reset">Reset workstation progress</button><p class="small">An original fictional computer. No remote shell, no accounts, no trackers.</p></div></aside>
+<main id="main" tabindex="-1"><div class="window"><div class="titlebar"><span id="window-title">ARCHIVE DISK</span><span aria-hidden="true">▪ ▫ ×</span></div><div id="screen"></div><div class="window-foot"><span id="window-foot">DRIVE A: / READ-ONLY EXHIBIT</span><span>V.003-B</span></div></div><section class="case-receipt" aria-labelledby="case-title"><div><p class="micro">REPAIR LOG / CASE 003-B</p><h2 id="case-title">The missing spool</h2><p id="case-status">Read the files and noticeboard, reconstruct the spool, then calibrate the bench clock.</p></div><span id="case-stamp" class="stamp">OPEN</span></section></main>
+</div>
+<footer><span>LOCAL-FIRST / ORIGINAL FICTION</span><span>Progress is unencrypted browser data. Scratchpad text is session-only.</span><a href="../#passport">Archive passport</a></footer>
+<p id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+<noscript><p>JavaScript is required to operate the simulated workstation.</p></noscript>
+</body>
+</html>

@@ -7,3 +7,7 @@ The architectural engraving is an original SVG. The vignette reuses it as a recu
 Use HTTPS or serve the repository root with python -m http.server 8000. No backend, CDN, external scripts, telemetry, accounts or remote application APIs. Progress is plaintext browser storage under psychkarma.blackarchive03.v1; do not enter secrets. Receipts and mystery records are fictional. The terminal does not execute system commands. Wait for the offline-ready indicator on the first online visit.
 
 Previous editions and saved progress remain separate.
+
+## Bonus exhibit 003-B
+
+[Workstation 003](workstation/) contains six retro desktop applications and a separate evidence-driven recovery puzzle. Its local progress uses a different key. Scratchpad text is not persisted. No new receipt is required to finish the original Archive.

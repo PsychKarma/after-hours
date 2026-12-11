@@ -40,3 +40,7 @@ Deployed release: `1f699032cd17d80c6e25114c633475c00deb16c0`. The following are 
 | Black Terminal 0.2 unit tests | 11/11 | [Triage CI](https://github.com/PsychKarma/black-terminal/actions/runs/48831523986) |
 
 The verification covers the tested routes, browser and viewports, selected live files and the configured privacy rules. It is not a complete security certification, a guarantee of anonymity, or a physical-device compatibility audit.
+
+## Workstation 003 acceptance gate
+
+The added `tests/workstation.mjs` checks six application routes at 320, 390 and 1440 pixels, focus and skip navigation, CSP, no external runtime HTTP requests, valid and invalid puzzle solutions, restored progress, safe terminal text, session-only notes, explicit note download and independent reset. It includes axe-core 4.10.3 in CI only, with automated WCAG 2.0/2.1 A and AA rules on the six workstation views at 390px. This is not a full WCAG conformance audit. The shared offline smoke test checks 89 cache entries and the bonus exhibit without a network connection. Treat results as pending until CI passes.
