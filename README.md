@@ -19,7 +19,7 @@ Open `index.html` or run `python -m http.server 8000` from this directory and vi
 - Evidence Room: honest release and roadmap status
 - Blackout: reversible pause screen
 
-This is a browser simulation, not a real shell, security suite or AI system. The source is MIT-licensed. No external scripts or network requests are required by the application.
+This is a browser simulation, not a real shell, security suite or AI system. The source is MIT-licensed. No third-party scripts, telemetry or remote application APIs are required. The initial load and same-origin assets (including District 02 track metadata) use HTTP when hosted; supported Underworld routes work offline after the service worker finishes installing.
 
 ## Hosting
 
@@ -28,3 +28,7 @@ Enable GitHub Pages from `main`, `/ (root)` and verify that the published site w
 ## Underworld / Overload 01
 
 [Enter the interactive Underworld](https://psychkarma.github.io/after-hours/underworld/). Eighteen interconnected sectors, seven masks and themes, original soundtrack, branching fiction, games and local creative modules. The original After Hours and Volume 00 remain accessible.
+
+## Verification
+
+See [the verification ledger](TESTING.md) and [CI runs](https://github.com/PsychKarma/after-hours/actions) for browser routes, gameplay, local-data safeguards, and public-history scan evidence. A successful CI run does not certify that every browser or assistive technology is supported.

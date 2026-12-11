@@ -4,7 +4,7 @@ A local-first fictional universe with 18 interconnected sectors, original pixel-
 
 ## Play
 
-Open `index.html` for the extracted local version. For the installable/offline service worker and browser Web Crypto, serve this directory over HTTPS or localhost, for example `python -m http.server 8000` from this directory. Browser security restrictions may prevent some features in a file URL. Audio is opt-in. Optional spoken dialogue uses the browser's available speech synthesis voices, which may differ by device or depend on the browser's provider. Text is always available. Reduce motion from the header.
+Open `index.html` for the extracted local version. For the installable/offline service worker and browser Web Crypto, serve this directory over HTTPS or localhost, for example `python -m http.server 8000` from this directory. Browser security restrictions may prevent some features in a file URL. Audio is opt-in. Optional spoken dialogue uses an installed local English speech synthesis voice when the browser exposes one. If none is available, the text remains visible and no remote voice is requested. Reduce motion from the header.
 
 ## Worlds and progression
 
@@ -20,4 +20,4 @@ The previous Underworld Volume 00 is available in `volume00/`. The parent After 
 
 ## Verification
 
-JavaScript syntax and package asset references checked. A self-contained Chromium test document passed all 18 sector routing checks, 12 sigils, four endings, cipher locks, detective solution, memory and reaction games, playback of embedded audio, draft save with a storage test double, backup export, final-room unlock, terminal routing, mobile menu, theme switching and reduced-motion checks. No browser JavaScript errors were observed during those tests. Actual-origin storage persistence, hosted service-worker/PWA installation, browser-specific speech, public Pages deployment and Windows PowerShell publishing are not verified here. Test these on the published site before calling it production-ready.
+The Phase II release passed 104 desktop/mobile route checks, cached byte-range media and offline navigation, and 16 exact-byte live HTTPS checks. The extended browser acceptance suite also exercises all four Overload endings, twelve earned sigils, local draft persistence, passport export and restore, and safe terminal input. See [the verification ledger](../TESTING.md) and [the CI evidence](https://github.com/PsychKarma/after-hours/actions). Physical-device PWA installation, full assistive-technology compatibility, and browser-specific voice availability still require manual verification.
