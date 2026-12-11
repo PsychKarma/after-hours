@@ -9,6 +9,7 @@ const editions=[
   ['/underworld/edition02/', ['home','council','story','case','comic','radio','arcade','foundry','vault']],
   ['/underworld/volume00/', ['home','dossier','masks','story','terminal','chaos','booth','radio','archive','puzzle','notes','foundry']]
 ];
+const failures=[];
 try {
   for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
     const context=await browser.newContext({viewport,serviceWorkers:'block'});
@@ -25,17 +26,21 @@ try {
           main:!!document.querySelector('main'),
           rendered:(document.querySelector('#screen')?.textContent||document.querySelector('main')?.textContent||'').trim().length,
           csp:window.__pkCsp,
-          overflow:document.documentElement.scrollWidth-innerWidth
+          overflow:document.documentElement.scrollWidth-innerWidth,
+          offenders:[...document.querySelectorAll('main *')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right>innerWidth+4}).slice(0,8).map(e=>e.tagName+'.'+String(e.className).slice(0,80))
         }));
-        assert(info.main&&info.rendered>0,path+'#'+route+' rendered');
-        assert.equal(info.csp.length,0,path+'#'+route+' CSP '+info.csp.join(', '));
-        assert(info.overflow<=4,path+'#'+route+' horizontal overflow '+info.overflow);
-        console.log('PASS',viewport.width,path+'#'+route);
+        const prefix=viewport.width+' '+path+'#'+route;
+        const before=failures.length;
+        if(!info.main||!info.rendered)failures.push(prefix+' missing content');
+        if(info.csp.length)failures.push(prefix+' CSP '+info.csp.join(', '));
+        if(info.overflow>4)failures.push(prefix+' horizontal overflow '+info.overflow+' '+info.offenders.join(', '));
+        console.log(before===failures.length?'PASS':'FAIL',prefix);
       }
     }
-    assert.deepEqual(issues,[]);
+    failures.push(...issues.map(s=>viewport.width+' '+s));
     await context.close();
   }
+  if(failures.length)console.error('Layout/runtime findings:\n'+failures.join('\n'));
   const ctx=await browser.newContext();
   const page=await ctx.newPage();
   await page.goto(origin+'/underworld/edition02/#arcade');
@@ -56,4 +61,5 @@ try {
   assert.deepEqual(range,[206,16]);
   console.log('PASS offline worker, edition navigation and byte-range media');
   await ctx.close();
+  assert.deepEqual(failures,[]);
 }finally{await browser.close();}
