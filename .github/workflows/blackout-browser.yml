@@ -1,17 +1,17 @@
 name: Blackout browser verification
 on:
-  push:
-    branches: ['blackout/phase2-hardening']
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Verify JavaScript syntax
         run: |
           node --check app.js
@@ -26,4 +26,6 @@ jobs:
       - name: Test routes and offline behavior
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/psychkarma-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
           node tests/browser-smoke.mjs
