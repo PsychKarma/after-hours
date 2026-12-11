@@ -3,6 +3,7 @@ No private repo, credentials, author emails, metadata values or secret matches a
 A clean result is not proof of absence; only reachable Git history and selected media metadata
 are covered. Review findings privately, rotate confirmed credentials, never auto-rewrite history.
 """
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -110,11 +111,18 @@ def scan(name,root,scanner):
     repo=root/(name+".git")
     result=subprocess.run(["git","-c","credential.helper=","clone","--mirror","--quiet","https://github.com/PsychKarma/"+name+".git",str(repo)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     if result.returncode:raise RuntimeError("public clone failed")
-    commits=git(repo,"log","--all","--format=%an%x00%ae%x00%cn%x00%ce").decode("utf-8","replace").splitlines()
+    commits=git(repo,"log","--all","--format=%an%x00%ae%x00%cn%x00%ce%x00%P").decode("utf-8","replace").splitlines()
     identity_flags=0
     for line in commits:
         fields=line.split("\0")
-        if len(fields)!=4 or fields[0] not in ("PsychKarma","GitHub") or fields[2] not in ("PsychKarma","GitHub") or not NOREPLY.fullmatch(fields[1]) or not NOREPLY.fullmatch(fields[3]):
+        if len(fields)!=5:
+            identity_flags+=1
+            continue
+        author, author_email, committer, committer_email, parents = fields
+        # GitHub generates a temporary PR merge commit with web-flow's
+        # noreply@github.com identity. Accept it ONLY as a merge committer.
+        web_merge = committer == "GitHub" and committer_email.lower() == "noreply@github.com" and len(parents.split()) >= 2
+        if author != "PsychKarma" or not NOREPLY.fullmatch(author_email) or not ((committer in ("PsychKarma","GitHub") and NOREPLY.fullmatch(committer_email)) or web_merge):
             identity_flags+=1
     objects=git(repo,"rev-list","--objects","--all").decode("utf-8","replace").splitlines()
     suspicious_paths=sum(bool(BAD_PATH.search(line.partition(" ")[2])) for line in objects if " " in line)
@@ -129,6 +137,7 @@ def scan(name,root,scanner):
     leak_count=len(leaks or [])
     # Scan unique reachable media blobs, including prior versions, by recorded object path.
     checked=flagged=unverified=0
+    unavailable=Counter()
     for item in objects:
         sha,sep,path=item.partition(" ")
         if not sep:continue
@@ -136,12 +145,17 @@ def scan(name,root,scanner):
         if suffix not in (".png",".gif",".mp3",".mp4",".svg"):continue
         try:
             size=int(git(repo,"cat-file","-s",sha))
-            if size>MAX_BLOB:unverified+=1;continue
+            if size>MAX_BLOB:
+                unverified+=1;unavailable[suffix+':size_limit']+=1;continue
             values=media_metadata(git(repo,"cat-file","blob",sha),suffix,root)
             checked+=1
             if any(v in ("REVIEW_EXIF","REVIEW_LOCATION") or text_risk(v) for v in values):flagged+=1
-        except Exception:unverified+=1
+        except Exception as exc:
+            unverified+=1
+            unavailable[suffix+':'+type(exc).__name__]+=1
     print(name+": reachable_commits="+str(len(commits))+" identity_flags="+str(identity_flags)+" suspicious_paths="+str(suspicious_paths)+" secret_findings="+str(leak_count)+" media_checked="+str(checked)+" media_flags="+str(flagged)+" media_unverified="+str(unverified),flush=True)
+    if unavailable:
+        print(name+': unverified media categories='+json.dumps(dict(sorted(unavailable.items()))),flush=True)
     report.unlink(missing_ok=True)
     return identity_flags+suspicious_paths+leak_count+flagged+unverified
 
