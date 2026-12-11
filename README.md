@@ -36,3 +36,7 @@ See [the verification ledger](TESTING.md) and [CI runs](https://github.com/Psych
 ## Underworld / Overload 03
 
 [The Black Archive](https://psychkarma.github.io/after-hours/underworld/edition03/) is a separate original fictional archive with nine departments, a six-record mystery, three story endings, retro-computing exhibits, preserved original music, an illustrated prose vignette, local utilities and seven collectible receipts. Earlier worlds and their local progress remain independent.
+
+### Workstation 003 / Bonus case
+
+[Boot the workstation](https://psychkarma.github.io/after-hours/underworld/edition03/workstation/). Six working retro desktop applications, fictional spool recovery and clock calibration, and a session-only scratchpad. This optional expansion does not change the Archive's seven-receipt progression or existing saved games.
