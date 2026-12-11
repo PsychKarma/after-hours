@@ -7,6 +7,7 @@ const editions=[
   ['/underworld/', ['home','map','dossier','council','story','case','puzzle','arcade','terminal','museum','radio','comic','booth','chaos','foundry','darkroom','vault','sanctum']],
   ['/underworld/classic01.html',['home','map','radio','vault']],
   ['/underworld/edition02/', ['home','council','story','case','comic','radio','arcade','foundry','vault']],
+  ['/underworld/edition03/', ['home','records','case','council','museum','radio','cinema','workshop','passport']],
   ['/underworld/volume00/', ['home','dossier','masks','story','terminal','chaos','booth','radio','archive','puzzle','notes','foundry']]
 ];
 const failures=[];
@@ -53,13 +54,17 @@ try {
   await page.evaluate(()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('worker ready timeout')),30000))]));
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:30000});
   const cacheEntries=await page.evaluate(async()=>{const key=(await caches.keys()).find(k=>k.startsWith('psychkarma-overload-phase2-'));return key?(await(await caches.open(key)).keys()).length:0;});
-  assert.equal(cacheEntries,80);
+  assert.equal(cacheEntries,85);
   await ctx.setOffline(true);
   await page.goto(origin+'/underworld/edition02/#comic');
   assert(await page.locator('.comic-img').isVisible());
   const range=await page.evaluate(async()=>{const r=await fetch('../assets/overload/red-eclipse.mp3',{headers:{Range:'bytes=0-15'}});return [r.status,(await r.arrayBuffer()).byteLength];});
   assert.deepEqual(range,[206,16]);
-  console.log('PASS offline worker, edition navigation and byte-range media');
+  await page.goto(origin+'/underworld/edition03/#records');
+  await page.locator('#read-0').waitFor({state:'visible'});
+  await page.locator('#read-0').click();
+  assert((await page.locator('#screen').textContent()).includes('1 / 6 records examined'));
+  console.log('PASS offline worker, all edition navigation and byte-range media');
   await ctx.close();
   assert.deepEqual(failures,[]);
 }finally{await browser.close();}

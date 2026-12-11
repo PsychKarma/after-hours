@@ -19,6 +19,8 @@ jobs:
           node --check underworld/edition02/district.js
           node --check underworld/volume00/app.js
           node --check underworld/sw.js
+          node --check underworld/edition03/archive.js
+          node --check tests/edition03.mjs
       - name: Install isolated browser test dependency
         run: |
           npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
@@ -30,3 +32,4 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node tests/browser-smoke.mjs
           node tests/gameplay.mjs
+          node tests/edition03.mjs
