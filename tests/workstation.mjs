@@ -17,7 +17,7 @@ try{
   await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(/^https?:$/.test(u.protocol)&&u.origin!=='http://127.0.0.1:8765'){issues.push('Unexpected external request '+u.hostname);return r.abort();}return r.continue();});
   await p.addInitScript(()=>{window.__violations=[];document.addEventListener('securitypolicyviolation',e=>window.__violations.push(e.violatedDirective));});
   for(const route of routes){
-   await p.goto(base+'#'+route);await p.waitForFunction(r=>document.querySelector('#apps [aria-current=page]')?.hash==='#'+r,route);
+   await p.goto(base+'?qa='+route+'#'+route);await p.waitForFunction(r=>document.querySelector('#apps [aria-current=page]')?.hash==='#'+r,route);
    assert(await p.locator('main h1').isVisible());
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),true,route+' overflow at '+width);
    assert.deepEqual(await p.evaluate(()=>window.__violations),[]);

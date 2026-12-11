@@ -54,7 +54,7 @@ function repairView(){
  const output=el('p',state.recovered?'SYNC / DELTA +05 / END\nSpool recovered. Continue to the clock bench.':feedback||'Select three sectors in manifest order.','result');output.id='repair-result';output.setAttribute('role','status');
  const verify=button('Reconstruct spool','reconstruct',()=>{if(!prerequisites()){feedback='Inspect MANIFEST.TXT, CLOCK.LOG and the repair notice first.';}else if(sequence.join(',')!=='B3,A1,C4'){feedback='Record rejected. Review the manifest order and fragment labels.';}else{state.recovered=true;save();feedback='';}render(false,'repair-result');},'primary');verify.disabled=state.recovered;
  const clear=button('Clear sequence','clear-sequence',()=>{sequence=[];feedback='';render(false,'sector-B3');});clear.disabled=state.recovered;
- const order=el('p',state.recovered?'B3 → A1 → C4':sequence.length?sequence.join(' → '):'No fragments selected','sequence');order.id='sequence';order.setAttribute('aria-label','Selected fragment order');
+ const order=el('p',state.recovered?'B3 → A1 → C4':sequence.length?sequence.join(' → '):'No fragments selected','sequence');order.id='sequence';order.setAttribute('aria-live','polite');
  output.tabIndex=-1;
  return [heading('Reconstruct the spool','Recover the three labelled fragments from a fictional disk. Use evidence rather than guessing.'),el('p',prerequisites()?'EVIDENCE READY / all required records inspected':'EVIDENCE MISSING / inspect manifest, clock log and repair notice','micro'),grid,el('h2','Selected order'),order,group('row',verify,clear),output];
 }
