@@ -1,0 +1,29 @@
+name: Blackout browser verification
+on:
+  push:
+    branches: ['blackout/phase2-hardening']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify JavaScript syntax
+        run: |
+          node --check app.js
+          node --check underworld/app.js
+          node --check underworld/edition02/district.js
+          node --check underworld/volume00/app.js
+          node --check underworld/sw.js
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test routes and offline behavior
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/psychkarma-http.log 2>&1 &
+          node tests/browser-smoke.mjs
