@@ -22,6 +22,32 @@ try{
  await go('council','#choice-preserve');for(const ending of ['preserve','repair','release']){await click('choice-'+ending);await click('restart-story');}
  assert.equal((await state()).endings.length,3);
  await go('museum','#exhibit-bbs');for(const id of ['bbs','disk','dialup'])await click('exhibit-'+id);
+
+ // The new read-only workstation works at the same narrow mobile viewport.
+ const overflow=()=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+ const checkFit=async()=>assert((await overflow())<=4);
+ await click('desk-disk');assert.equal(await p.locator('#retro-window-title').textContent(),'File Cabinet');
+ assert.equal(await p.locator('#retro-window-title').evaluate(e=>e===document.activeElement),true);
+ await p.locator('#retro-search').fill('clock');assert.equal(await p.locator('#retro-file-0').count(),0);
+ await click('retro-file-1');assert.match(await p.locator('#retro-file-view').textContent(),/five minutes/);
+ await p.locator('#retro-search').fill('<synthetic>');assert.match(await p.locator('.retro-list').textContent(),/No matching/);
+ await p.locator('#retro-search').fill('');await checkFit();
+ await click('retro-minimize');assert.equal(await p.locator('#retro-window-title').count(),0);
+ assert.equal(await p.locator('#retro-restore').evaluate(e=>e===document.activeElement),true);
+ await click('retro-restore');assert.match(await p.locator('#retro-file-view').textContent(),/five minutes/);
+ await click('retro-close');assert.equal(await p.locator('#desk-disk').evaluate(e=>e===document.activeElement),true);
+ await click('desk-bbs');await click('retro-post-2');assert.match(await p.locator('#retro-post-view').textContent(),/not an endorsement/);await checkFit();
+ await click('desk-modem');await click('retro-modem-toggle');assert.match(await p.locator('#retro-modem-status').textContent(),/ESTABLISHED/);
+ await click('retro-modem-toggle');assert.match(await p.locator('#retro-modem-status').textContent(),/OFFLINE/);await checkFit();
+ await click('desk-basic');await click('retro-basic-list');assert.match(await p.locator('#retro-basic-output').textContent(),/10 PRINT/);
+ await click('retro-basic-run');assert.match(await p.locator('#retro-basic-output').textContent(),/LEAVE INSTRUCTIONS/);
+ await p.locator('#retro-basic-command').fill('<b id="retro-inert">demo</b>');await p.locator('#retro-basic-command').press('Enter');
+ assert.equal(await p.locator('#retro-inert').count(),0);assert.match(await p.locator('#retro-basic-output').textContent(),/Nothing executed/);await checkFit();
+ await click('desk-web');await click('retro-site-2');assert.equal(await p.locator('#retro-web-address').textContent(),'archive://guestbook');
+ assert.match(await p.locator('#retro-web-content').textContent(),/Evidence before mythology/);await checkFit();
+ await click('retro-close');
+ assert.equal((await state()).exhibits.length,3);
+ console.log('PASS RETRO WORKSTATION / five apps, file filtering, keyboard focus, window controls, simulated commands, local navigation and mobile width');
  await p.locator('#command').fill('<b id="qa-inert">synthetic</b>');await p.locator('#command').press('Enter');
  assert.equal(await p.locator('#qa-inert').count(),0);assert.match(await p.locator('#console-output').textContent(),/synthetic/);
  await go('radio','#play-track');await click('play-track');await p.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).heard,key);

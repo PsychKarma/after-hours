@@ -64,7 +64,14 @@ try {
   await page.locator('#read-0').waitFor({state:'visible'});
   await page.locator('#read-0').click();
   assert((await page.locator('#screen').textContent()).includes('1 / 6 records examined'));
-  console.log('PASS offline worker, all edition navigation and byte-range media');
+  await page.goto(origin+'/underworld/edition03/#museum');
+  await page.locator('#desk-disk').click();
+  await page.locator('#retro-file-1').click();
+  assert.match(await page.locator('#retro-file-view').textContent(),/five minutes/);
+  await page.locator('#desk-basic').click();
+  await page.locator('#retro-basic-run').click();
+  assert.match(await page.locator('#retro-basic-output').textContent(),/LEAVE INSTRUCTIONS/);
+  console.log('PASS offline worker, all edition navigation, retro workstation and byte-range media');
   await ctx.close();
   assert.deepEqual(failures,[]);
 }finally{await browser.close();}
